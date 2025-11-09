@@ -1,0 +1,15 @@
+{
+  "name": "controle-itens",
+  "version": "1.0.0",
+  "description": "Sistema de Controle Total de Registro e Cotação de Itens",
+  "main": "main.js",
+  "scripts": {
+    "start": "live-server"
+  },
+  "author": "Edson Marques",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

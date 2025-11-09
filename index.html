@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle Total de Registro e Cotação de Itens</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ============================= */
+    /* Estilo básico da página */
+    /* ============================= */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      height: 100vh;
+    }
+
+    /* ============================= */
+    /* Barra lateral de navegação */
+    /* ============================= */
+    .sidebar {
+      width: 200px;
+      background-color: #2c3e50;
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+    }
+
+    .sidebar button {
+      background-color: #34495e;
+      color: white;
+      border: none;
+      padding: 10px;
+      margin: 5px 0;
+      cursor: pointer;
+      text-align: left;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .sidebar button.active {
+      background-color: #1abc9c;
+    }
+
+    .sidebar button:hover {
+      background-color: #16a085;
+    }
+
+    /* ============================= */
+    /* Área principal de conteúdo */
+    /* ============================= */
+    .mainContent {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 0;
+      font-size: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+
+    th, td {
+      padding: 5px;
+      text-align: left;
+    }
+
+    /* Oculta abas inicialmente */
+    .tabContent {
+      display: none;
+    }
+
+    /* Aba ativa visível */
+    .tabContent.active {
+      display: block;
+    }
+
+    /* Formulários compactos */
+    form input, form select, form button {
+      margin: 3px 0;
+      padding: 4px;
+      font-size: 12px;
+    }
+
+    form button {
+      background-color: #1abc9c;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    form button:hover {
+      background-color: #16a085;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ============================= -->
+  <!-- Barra lateral com botões -->
+  <!-- ============================= -->
+  <div class="sidebar">
+    <button class="tabButton active" data-tab="dashboard">Dashboard</button>
+    <button class="tabButton" data-tab="lubrificantes">Lubrificantes Pesados</button>
+    <button class="tabButton" data-tab="lubrificantes">Lubrificantes leves</button>
+    <button class="tabButton" data-tab="lubrificantes">Câmaras de ar</button>
+    <button class="tabButton" data-tab="tintas">Tintas</button>
+    <button class="tabButton" data-tab="gas">Gás</button>
+    <button class="tabButton" data-tab="agua">Água</button>
+    <button class="tabButton" data-tab="cotacoes">Cotações</button>
+    <button class="tabButton" data-tab="relatorios">Relatórios</button>
+  </div>
+
+  <!-- ============================= -->
+  <!-- Área principal de conteúdo -->
+  <!-- ============================= -->
+  <div class="mainContent">
+
+    <h1>Controle Total de Registro e Cotação de Itens</h1>
+
+    <!-- -------- DASHBOARD -------- -->
+    <div id="dashboard" class="tabContent active">
+      <h2>Dashboard - Resumo Geral</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Categoria</th>
+            <th>Qtde Total</th>
+            <th>Valor Total</th>
+            <th>Estoque Crítico?</th>
+          </tr>
+        </thead>
+        <tbody id="dashboardTable">
+        </tbody>
+      </table>
+    </div>
+
+    <!-- -------- CATEGORIAS -------- -->
+    <!-- Modelo para todas as categorias -->
+    <div id="lubrificantes" class="tabContent">
+      <h2>Lubrificantes</h2>
+      <form id="lubrificantesForm">
+        <input type="date" id="lubrificantesDate" required>
+        <select id="lubrificantesType" required>
+          <option value="Compra">Compra</option>
+          <option value="Uso">Uso</option>
+        </select>
+        <input type="text" id="lubrificantesFornecedor" placeholder="Fornecedor/Destino" required>
+        <input type="text" id="lubrificantesResponsavel" placeholder="Responsável" required>
+        <input type="text" id="lubrificantesItem" placeholder="Item" required>
+        <input type="number" id="lubrificantesQuantity" placeholder="Quantidade" required step="0.01">
+        <input type="number" id="lubrificantesPrice" placeholder="Valor Unitário" required step="0.01">
+        <input type="number" id="lubrificantesMinStock" placeholder="Estoque Mínimo" required step="0.01">
+        <input type="text" id="lubrificantesObs" placeholder="Observações">
+        <button type="submit">Registrar</button>
+      </form>
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Tipo</th>
+            <th>Fornecedor/Destino</th>
+            <th>Responsável</th>
+            <th>Item</th>
+            <th>Quantidade</th>
+            <th>Valor Unitário</th>
+            <th>Saldo</th>
+            <th>Estoque Mínimo</th>
+            <th>Alerta?</th>
+            <th>Observações</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="lubrificantesTable"></tbody>
+      </table>
+    </div>
+
+    <!-- Replicar para outras categorias com IDs corretos -->
+    <div id="tintas" class="tabContent">
+      <h2>Tintas</h2>
+      <form id="tintasForm">
+        <input type="date" id="tintasDate" required>
+        <select id="tintasType" required>
+          <option value="Compra">Compra</option>
+          <option value="Uso">Uso</option>
+        </select>
+        <input type="text" id="tintasFornecedor" placeholder="Fornecedor/Destino" required>
+        <input type="text" id="tintasResponsavel" placeholder="Responsável" required>
+        <input type="text" id="tintasItem" placeholder="Item" required>
+        <input type="number" id="tintasQuantity" placeholder="Quantidade" required step="0.01">
+        <input type="number" id="tintasPrice" placeholder="Valor Unitário" required step="0.01">
+        <input type="number" id="tintasMinStock" placeholder="Estoque Mínimo" required step="0.01">
+        <input type="text" id="tintasObs" placeholder="Observações">
+        <button type="submit">Registrar</button>
+      </form>
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Tipo</th>
+            <th>Fornecedor/Destino</th>
+            <th>Responsável</th>
+            <th>Item</th>
+            <th>Quantidade</th>
+            <th>Valor Unitário</th>
+            <th>Saldo</th>
+            <th>Estoque Mínimo</th>
+            <th>Alerta?</th>
+            <th>Observações</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tintasTable"></tbody>
+      </table>
+    </div>
+
+    <div id="gas" class="tabContent">
+      <h2>Gás</h2>
+      <form id="gasForm">
+        <input type="date" id="gasDate" required>
+        <select id="gasType" required>
+          <option value="Compra">Compra</option>
+          <option value="Uso">Uso</option>
+        </select>
+        <input type="text" id="gasFornecedor" placeholder="Fornecedor/Destino" required>
+        <input type="text" id="gasResponsavel" placeholder="Responsável" required>
+        <input type="text" id="gasItem" placeholder="Item" required>
+        <input type="number" id="gasQuantity" placeholder="Quantidade" required step="0.01">
+        <input type="number" id="gasPrice" placeholder="Valor Unitário" required step="0.01">
+        <input type="number" id="gasMinStock" placeholder="Estoque Mínimo" required step="0.01">
+        <input type="text" id="gasObs" placeholder="Observações">
+        <button type="submit">Registrar</button>
+      </form>
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Tipo</th>
+            <th>Fornecedor/Destino</th>
+            <th>Responsável</th>
+            <th>Item</th>
+            <th>Quantidade</th>
+            <th>Valor Unitário</th>
+            <th>Saldo</th>
+            <th>Estoque Mínimo</th>
+            <th>Alerta?</th>
+            <th>Observações</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="gasTable"></tbody>
+      </table>
+    </div>
+
+    <div id="agua" class="tabContent">
+      <h2>Água</h2>
+      <form id="aguaForm">
+        <input type="date" id="aguaDate" required>
+        <select id="aguaType" required>
+          <option value="Compra">Compra</option>
+          <option value="Uso">Uso</option>
+        </select>
+        <input type="text" id="aguaFornecedor" placeholder="Fornecedor/Destino" required>
+        <input type="text" id="aguaResponsavel" placeholder="Responsável" required>
+        <input type="text" id="aguaItem" placeholder="Item" required>
+        <input type="number" id="aguaQuantity" placeholder="Quantidade" required step="0.01">
+        <input type="number" id="aguaPrice" placeholder="Valor Unitário" required step="0.01">
+        <input type="number" id="aguaMinStock" placeholder="Estoque Mínimo" required step="0.01">
+        <input type="text" id="aguaObs" placeholder="Observações">
+        <button type="submit">Registrar</button>
+      </form>
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Tipo</th>
+            <th>Fornecedor/Destino</th>
+            <th>Responsável</th>
+            <th>Item</th>
+            <th>Quantidade</th>
+            <th>Valor Unitário</th>
+            <th>Saldo</th>
+            <th>Estoque Mínimo</th>
+            <th>Alerta?</th>
+            <th>Observações</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="aguaTable"></tbody>
+      </table>
+    </div>
+
+    <!-- -------- COTAÇÕES -------- -->
+    <div id="cotacoes" class="tabContent">
+      <h2>Cotações</h2>
+      <form id="cotacaoForm">
+        <input type="date" id="cotacaoDate" required>
+        <input type="text" id="cotacaoItem" placeholder="Item" required>
+        <input type="text" id="cotacaoFornecedor" placeholder="Fornecedor" required>
+        <input type="number" id="cotacaoPrice" placeholder="Preço Unitário" required step="0.01">
+        <input type="text" id="cotacaoObs" placeholder="Observações">
+        <button type="submit">Registrar Cotação</button>
+      </form>
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Item</th>
+            <th>Fornecedor</th>
+            <th>Preço Unitário</th>
+            <th>Observações</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="cotacoesTable"></tbody>
+      </table>
+    </div>
+
+    <!-- -------- RELATÓRIOS -------- -->
+    <div id="relatorios" class="tabContent">
+      <h2>Relatórios de Consumo / Pedido de Compra</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Item</th>
+            <th>Equipamento / Destino</th>
+            <th>Quantidade</th>
+            <th>Responsável</th>
+          </tr>
+        </thead>
+        <tbody id="relatoriosTable"></tbody>
+      </table>
+      <div id="relatorioResumo"></div>
+    </div>
+
+  </div>
+
+  <!-- ============================= -->
+  <!-- Script principal -->
+  <!-- ============================= -->
+  <script>
+    const tabButtons = document.querySelectorAll('.tabButton');
+    const tabContents = document.querySelectorAll('.tabContent');
+
+    tabButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        tabButtons.forEach(btn => btn.classList.remove('active'));
+        tabContents.forEach(tab => tab.classList.remove('active'));
+
+        button.classList.add('active');
+        document.getElementById(button.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+
+  <script src="main.js"></script>
+
+</body>
+</html>
